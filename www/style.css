@@ -1,0 +1,196 @@
+:root {
+    --bg: #0a000f;
+    /* deep purple-black void */
+    --core-dark: #12001a;
+    --neon-pink: #ff00aa;
+    --neon-cyan: #00ffff;
+    --neon-purple: #aa00ff;
+    --glitch-glow: rgba(255, 0, 170, 0.75);
+    --cyan-glow: rgba(0, 255, 255, 0.65);
+    --purple-glow: rgba(170, 0, 255, 0.5);
+    --text-base: #ffddff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+/* Faint glitchy vignette + scanlines */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at center, rgba(255, 0, 170, 0.08) 0%, transparent 70%),
+        repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(255, 0, 170, 0.03) 2px, rgba(255, 0, 170, 0.03) 3px);
+    animation: glitch-scan 8s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes glitch-scan {
+    0% {
+        transform: translateY(-100%);
+    }
+
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+/* ──────────────────────────────────────────────── */
+/*                CYBER FRIDAY Orb                  */
+/* ──────────────────────────────────────────────── */
+
+.cyber-wrapper {
+    position: relative;
+    width: 380px;
+    height: 380px;
+}
+
+.cyber-orb {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.15), transparent 50%),
+        radial-gradient(circle at 70% 70%, var(--neon-pink) 5%, var(--neon-purple) 35%, var(--core-dark) 70%);
+    box-shadow:
+        0 0 160px var(--glitch-glow),
+        inset 0 0 100px rgba(255, 0, 170, 0.45),
+        inset -50px -50px 90px rgba(170, 0, 255, 0.4),
+        0 0 280px var(--cyan-glow);
+    position: relative;
+    animation: cyber-pulse 5s ease-in-out infinite;
+    overflow: hidden;
+}
+
+
+.cyber-orb::before {
+    content: "CYBER";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", system-ui, monospace;
+    font-size: 3.4rem;
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: var(--text-base);
+    text-shadow:
+        0 0 25px var(--glitch-glow),
+        0 0 50px var(--cyan-glow),
+        3px 0 0 var(--neon-purple),
+        -3px 0 0 var(--neon-cyan);
+    animation: glitch-text 4s infinite steps(1);
+    z-index: 10;
+}
+
+@keyframes glitch-text {
+
+    0%,
+    19%,
+    21%,
+    100% {
+        transform: translate(0);
+        opacity: 1;
+    }
+
+    20% {
+        transform: translate(-4px, 2px);
+        opacity: 0.7;
+    }
+
+    22% {
+        transform: translate(4px, -2px);
+        opacity: 0.8;
+    }
+}
+
+/* ──────────────────────────────────────────────── */
+/*     Jagged glitch-waves — cyberpunk distortion   */
+/* ──────────────────────────────────────────────── */
+
+.waves-container {
+    position: absolute;
+    inset: -110px;
+    pointer-events: none;
+}
+
+.wave-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--neon-cyan);
+    opacity: 0;
+    background: radial-gradient(circle, transparent 30%, rgba(255, 0, 170, 0.12) 60%, transparent 100%);
+    animation: glitch-wave 4.5s ease-out infinite;
+    filter: blur(2px);
+    clip-path: polygon(0% 50%, 10% 30%, 20% 60%, 30% 35%, 40% 65%, 50% 40%,
+            60% 70%, 70% 45%, 80% 75%, 90% 50%, 100% 70%,
+            100% 55%, 90% 75%, 80% 50%, 70% 70%, 60% 45%,
+            50% 65%, 40% 40%, 30% 60%, 20% 35%, 10% 55%, 0% 50%);
+}
+
+/* Staggered + color shift */
+.wave-ring:nth-child(1) {
+    animation-delay: 0s;
+    border-color: var(--neon-pink);
+}
+
+.wave-ring:nth-child(2) {
+    animation-delay: 1.0s;
+    border-color: var(--neon-cyan);
+}
+
+.wave-ring:nth-child(3) {
+    animation-delay: 2.0s;
+    border-color: var(--neon-purple);
+}
+
+.wave-ring:nth-child(4) {
+    animation-delay: 3.0s;
+    border-color: #ff00ff;
+}
+
+@keyframes glitch-wave {
+    0% {
+        transform: scale(0.2) rotate(0deg);
+        opacity: 0.9;
+    }
+
+    30% {
+        opacity: 1;
+        transform: scale(0.8) rotate(15deg);
+    }
+
+    100% {
+        transform: scale(2.8) rotate(-30deg);
+        opacity: 0;
+    }
+}
+
+@keyframes cyber-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 160px var(--glitch-glow);
+    }
+
+    50% {
+        transform: scale(1.09);
+        box-shadow: 0 0 240px var(--glitch-glow), 0 0 320px var(--purple-glow);
+    }
+}
